@@ -6,15 +6,9 @@ document.addEventListener("DOMContentLoaded", function () {
     const loginForm = document.getElementById("login-form");
     const registerForm = document.getElementById("register-form");
 
-    if (!loginTab || !registerTab || !loginForm || !registerForm) {
-        console.error("FireflyMoto account elements could not be found.");
-        return;
-    }
-
     function showLogin() {
         loginForm.hidden = false;
         registerForm.hidden = true;
-
         loginTab.classList.add("active");
         registerTab.classList.remove("active");
     }
@@ -22,7 +16,6 @@ document.addEventListener("DOMContentLoaded", function () {
     function showRegister() {
         loginForm.hidden = true;
         registerForm.hidden = false;
-
         registerTab.classList.add("active");
         loginTab.classList.remove("active");
     }
@@ -30,14 +23,11 @@ document.addEventListener("DOMContentLoaded", function () {
     loginTab.addEventListener("click", showLogin);
     registerTab.addEventListener("click", showRegister);
 
-    loginForm.addEventListener("submit", function(event) {
-        event.preventDefault();
-        alert("Account login is coming soon!");
-    });
-
-    registerForm.addEventListener("submit", function(event) {
+    // CUSTOMER REGISTRATION
+    registerForm.addEventListener("submit", async function(event) {
         event.preventDefault();
 
+        const email = document.getElementById("register-email").value;
         const password = document.getElementById("register-password").value;
         const confirmation = document.getElementById("confirm-password").value;
 
@@ -46,7 +36,42 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        alert("Email verification will be available soon!");
+        const { data, error } = await supabaseClient.auth.signUp({
+            email: email,
+            password: password,
+            options: {
+                emailRedirectTo: window.location.origin + "/FireflyMoto/account.html"
+            }
+        });
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        alert("Registration successful! Please check your email for your verification link.");
+        registerForm.reset();
+        showLogin();
+    });
+
+    // CUSTOMER LOGIN
+    loginForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const email = document.getElementById("login-email").value;
+        const password = document.getElementById("login-password").value;
+
+        const { data, error } = await supabaseClient.auth.signInWithPassword({
+            email: email,
+            password: password
+        });
+
+        if (error) {
+            alert(error.message);
+            return;
+        }
+
+        alert("Welcome back to FireflyMoto!");
     });
 
 });
