@@ -296,3 +296,139 @@ a:focus-visible {
     margin: 5px 0;
   }
 }
+
+/* =================================
+   FIREFLYMOTO SHOPPING EXPERIENCE
+================================= */
+
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.product-card {
+    background: #111116;
+    border: 1px solid #28242f;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.product-card:hover {
+    border-color: #9664df;
+    transform: translateY(-5px);
+}
+
+.product-image {
+    height: 220px;
+    background: linear-gradient(135deg, #21182d, #09090c);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #bd9aff;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.product-details {
+    padding: 24px;
+}
+
+.product-details h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+}
+
+.product-details p {
+    color: #9995a2;
+    font-size: 13px;
+    min-height: 45px;
+    margin-bottom: 15px;
+}
+
+.product-details strong {
+    display: block;
+    font-size: 20px;
+    margin-bottom: 18px;
+}
+
+.product-details button {
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+#basket-panel {
+    display: none;
+    background: #111016;
+    border-top: 1px solid #9664df;
+}
+
+#basket-panel.basket-open {
+    display: block;
+}
+
+.basket-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid #28242f;
+    flex-wrap: wrap;
+}
+
+.basket-item p {
+    color: #9995a2;
+    font-size: 13px;
+}
+
+.quantity-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.quantity-controls button,
+.basket-item > button {
+    background: #21182d;
+    color: white;
+    border: 1px solid #9664df;
+    padding: 8px 13px;
+    cursor: pointer;
+}
+
+.basket-summary {
+    margin-top: 35px;
+    text-align: right;
+}
+
+.basket-summary h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.basket-summary p {
+    color: #9995a2;
+    margin-bottom: 20px;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 750px) {
+    #product-list {
+        grid-template-columns: 1fr;
+    }
+
+    .basket-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .basket-summary {
+        text-align: left;
+    }
+}
