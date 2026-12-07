@@ -654,3 +654,28 @@ button:disabled {
         padding: 25px 20px;
     }
 }
+
+/* FIREFLYMOTO ACCOUNT ICON */
+
+.account-icon-button {
+    width: 48px;
+    height: 48px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #09090c;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    text-decoration: none;
+    transition: background .2s ease, color .2s ease;
+}
+
+.account-icon-button:hover {
+    background: #17121f;
+    color: #bd9aff;
+}
+
+.account-icon-button svg {
+    display: block;
+}
