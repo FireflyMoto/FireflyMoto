@@ -543,3 +543,14 @@ button:disabled {
     color: #ffffff !important;
     text-shadow: none !important;
 }
+
+.basket-count {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    min-width: auto !important;
+    height: auto !important;
+    border-radius: 0 !important;
+}
