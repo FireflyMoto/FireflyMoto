@@ -432,3 +432,63 @@ button:disabled {
         text-align: left;
     }
 }
+
+/* PREMIUM SLIDE-OUT BASKET */
+
+#basket-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(480px, 100vw);
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+    z-index: 1000;
+    padding: 40px 30px;
+    margin: 0;
+    background: #101014;
+    border-left: 1px solid #9664df;
+    box-shadow:
+        -20px 0 60px rgba(0,0,0,.7),
+        0 0 0 100vmax rgba(0,0,0,.65);
+    display: none;
+}
+
+#basket-panel.basket-open {
+    display: block;
+}
+
+#basket-panel .section-heading {
+    text-align: left;
+    margin-bottom: 35px;
+}
+
+#basket-panel .section-heading h2 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+#basket-panel .basket-item {
+    padding: 24px 0;
+}
+
+#basket-panel .basket-item strong {
+    color: #f7f5fa;
+}
+
+#basket-panel .quantity-controls button:hover,
+#basket-panel .basket-item > button:hover {
+    background: #9664df;
+}
+
+#basket-panel .basket-summary {
+    padding-top: 30px;
+    border-top: 1px solid #38303f;
+}
+
+@media (max-width: 500px) {
+    #basket-panel {
+        padding: 30px 20px;
+    }
+}
