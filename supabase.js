@@ -1,4 +1,4 @@
-const SUPABASE_URL = "https://kigfkgljitodndmvslay.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://kigfkgljitodndmvslay.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_M82rn2F_FcqQkN-mL724zA_63ClTG4e";
 
 const supabaseClient = window.supabase.createClient(
