@@ -554,3 +554,103 @@ button:disabled {
     height: auto !important;
     border-radius: 0 !important;
 }
+
+/* =================================
+   FIREFLYMOTO CUSTOMER ACCOUNTS
+================================= */
+
+.account-page {
+    min-height: 85vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+}
+
+.account-container {
+    width: 100%;
+    max-width: 460px;
+    padding: 40px;
+    background: #111116;
+    border: 1px solid #28242f;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .35);
+}
+
+.account-container h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+    margin: 12px 0;
+}
+
+.account-container > p:not(.eyebrow) {
+    color: #9995a2;
+    margin-bottom: 30px;
+}
+
+.account-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #28242f;
+}
+
+.account-tabs button {
+    flex: 1;
+    padding: 14px 8px;
+    background: transparent;
+    color: #9995a2;
+    border: none;
+    border-bottom: 2px solid transparent;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.account-tabs button.active {
+    color: #bd9aff;
+    border-bottom-color: #9664df;
+}
+
+.account-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.account-container form[hidden] {
+    display: none;
+}
+
+.account-container label {
+    color: #f7f5fa;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.account-container input {
+    width: 100%;
+    padding: 14px;
+    background: #09090c;
+    color: #ffffff;
+    border: 1px solid #38303f;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.account-container input:focus {
+    outline: none;
+    border-color: #9664df;
+    box-shadow: 0 0 0 2px rgba(150, 100, 223, .15);
+}
+
+.account-container .button {
+    width: 100%;
+    margin-top: 18px;
+    cursor: pointer;
+}
+
+@media (max-width: 500px) {
+    .account-container {
+        padding: 25px 20px;
+    }
+}
