@@ -510,3 +510,22 @@ button:disabled {
     color: #ffffff !important;
     border-color: #09090c;
 }
+
+/* CLEAN BASKET ICON */
+.basket-icon-button {
+    border: none !important;
+    outline: none;
+    box-shadow: none;
+}
+
+.basket-icon-button:focus,
+.basket-icon-button:focus-visible {
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.basket-count {
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
+}
