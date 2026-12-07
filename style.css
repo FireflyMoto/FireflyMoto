@@ -492,3 +492,21 @@ button:disabled {
         padding: 30px 20px;
     }
 }
+
+/* DARK FIREFLYMOTO BASKET */
+.basket-icon-button {
+    background: #09090c !important;
+    color: #ffffff !important;
+    border: 1px solid #39294d;
+}
+
+.basket-icon-button:hover {
+    background: #17121f !important;
+    border-color: #9664df;
+}
+
+.basket-count {
+    background: #9664df !important;
+    color: #ffffff !important;
+    border-color: #09090c;
+}
