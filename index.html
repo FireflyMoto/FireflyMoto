@@ -1,168 +1,415 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FireflyMoto | Ride Your Way</title>
-  <meta name="description" content="FireflyMoto — motorcycle accessories, riding essentials and garage gear.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+<title>FireflyMoto | Built for the Ride</title>
+<meta name="description" content="FireflyMoto — premium motorcycle accessories and riding essentials.">
 
-    body {
-      background: #09080d;
-      color: #f5f2fa;
-      font-family: Arial, sans-serif;
-    }
+<style>
+:root {
+  --background: #09090c;
+  --surface: #111116;
+  --purple: #9664df;
+  --purple-light: #bd9aff;
+  --white: #f7f5fa;
+  --muted: #9995a2;
+}
 
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 24px 8%;
-      border-bottom: 1px solid #292333;
-    }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-    .logo {
-      font-size: 25px;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
+html {
+  scroll-behavior: smooth;
+}
 
-    .logo span {
-      color: #a879ff;
-    }
+body {
+  background: var(--background);
+  color: var(--white);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
 
-    nav a {
-      color: #d8d1e3;
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 14px;
-    }
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    nav a:hover {
-      color: #b68cff;
-    }
+header {
+  height: 82px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: rgba(9,9,12,.96);
+  border-bottom: 1px solid #28242f;
+}
 
-    .hero {
-      min-height: 75vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 60px 20px;
-      background: radial-gradient(ellipse at center, #25163b 0%, #09080d 65%);
-    }
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
 
-    .hero p {
-      color: #b68cff;
-      letter-spacing: 5px;
-      font-size: 12px;
-      margin-bottom: 20px;
-    }
+.logo span {
+  color: var(--purple-light);
+}
 
-    .hero h1 {
-      font-size: clamp(42px, 8vw, 82px);
-      letter-spacing: 5px;
-      margin-bottom: 20px;
-    }
+nav {
+  display: flex;
+  gap: 30px;
+}
 
-    .hero h1 span {
-      color: #a879ff;
-    }
+nav a {
+  font-size: 13px;
+  color: #c6c0ce;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
 
-    .hero h2 {
-      font-size: 18px;
-      font-weight: normal;
-      color: #c5bdce;
-      margin-bottom: 35px;
-    }
+nav a:hover {
+  color: var(--purple-light);
+}
 
-    .button {
-      display: inline-block;
-      padding: 15px 30px;
-      background: #9257e8;
-      color: white;
-      text-decoration: none;
-      border-radius: 4px;
-      font-weight: bold;
-      transition: 0.2s;
-    }
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(7,7,10,.97), rgba(7,7,10,.65), rgba(7,7,10,.2)),
+    linear-gradient(0deg, #09090c, transparent 35%),
+    url("https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=2000&q=85")
+    center/cover no-repeat;
+}
 
-    .button:hover {
-      background: #ad7aff;
-      transform: translateY(-2px);
-    }
+.hero-content {
+  max-width: 650px;
+}
 
-    .section {
-      padding: 75px 8%;
-      text-align: center;
-    }
+.eyebrow {
+  color: var(--purple-light);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
+}
 
-    .section h2 {
-      font-size: 30px;
-      margin-bottom: 18px;
-    }
+.hero h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.03;
+  letter-spacing: -3px;
+  margin-bottom: 25px;
+}
 
-    .section p {
-      color: #aaa2b5;
-      line-height: 1.7;
-    }
+.hero h1 span {
+  color: var(--purple-light);
+}
 
-    footer {
-      border-top: 1px solid #292333;
-      padding: 25px;
-      text-align: center;
-      color: #81798d;
-      font-size: 13px;
-    }
-  </style>
+.hero-description {
+  color: #c1bbc9;
+  font-size: 16px;
+  max-width: 430px;
+  margin-bottom: 35px;
+}
+
+.button {
+  display: inline-block;
+  padding: 15px 30px;
+  background: var(--purple);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .2s;
+}
+
+.button:hover {
+  background: #ad80ef;
+  transform: translateY(-2px);
+}
+
+.button-outline {
+  background: transparent;
+  border: 1px solid #aaa0b9;
+  margin-left: 10px;
+}
+
+.button-outline:hover {
+  background: #28212f;
+}
+
+.section {
+  padding: 100px 9%;
+}
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 55px;
+}
+
+.section-heading .eyebrow {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: 1px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.category {
+  background: var(--surface);
+  border: 1px solid #28242f;
+  min-height: 230px;
+  padding: 35px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  transition: .25s;
+}
+
+.category:hover {
+  border-color: var(--purple);
+  transform: translateY(-5px);
+}
+
+.category .number {
+  color: var(--purple-light);
+  font-size: 13px;
+  margin-bottom: auto;
+}
+
+.category h3 {
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.category p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 7px;
+}
+
+.feature {
+  background: #111016;
+  text-align: center;
+  border-top: 1px solid #28242f;
+  border-bottom: 1px solid #28242f;
+}
+
+.feature h2 {
+  font-size: clamp(30px, 5vw, 52px);
+  margin-bottom: 20px;
+}
+
+.feature h2 span {
+  color: var(--purple-light);
+}
+
+.feature p {
+  max-width: 620px;
+  margin: auto;
+  color: var(--muted);
+}
+
+footer {
+  padding: 55px 9% 25px;
+  background: #07070a;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  flex-wrap: wrap;
+  padding-bottom: 40px;
+}
+
+.footer-top p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: #c5bdcf;
+}
+
+.copyright {
+  border-top: 1px solid #28242f;
+  padding-top: 22px;
+  color: #77717f;
+  font-size: 12px;
+}
+
+@media (max-width: 700px) {
+  header {
+    height: auto;
+    padding: 22px 6%;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  nav {
+    gap: 17px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 560px;
+    padding: 65px 7%;
+    background-position: 60% center;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .categories {
+    grid-template-columns: 1fr;
+  }
+
+  .section {
+    padding: 70px 7%;
+  }
+
+  .button {
+    margin: 5px 0;
+  }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="logo">FIREFLY<span>MOTO</span></div>
+<header>
+  <a href="#home" class="logo">FIREFLY<span>MOTO</span></a>
 
-    <nav>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#categories">Categories</a>
+    <a href="#about">Our Brand</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">BUILT FOR THE RIDE</p>
+
+    <h1>RIDE BEYOND<br>THE <span>ORDINARY.</span></h1>
+
+    <p class="hero-description">
+      Discover motorcycle essentials designed for those
+      who live life on two wheels. Your ride. Your journey.
+      Your identity.
+    </p>
+
+    <a href="#categories" class="button">Explore Collection</a>
+    <a href="#about" class="button button-outline">Our Story</a>
+  </div>
+</section>
+
+<section class="section" id="categories">
+
+  <div class="section-heading">
+    <p class="eyebrow">THE FIREFLYMOTO COLLECTION</p>
+    <h2>EXPLORE OUR WORLD</h2>
+    <p>Everything for life on two wheels.</p>
+  </div>
+
+  <div class="categories">
+
+    <a href="#contact" class="category">
+      <span class="number">01 / ESSENTIALS</span>
+      <h3>RIDER ESSENTIALS</h3>
+      <p>Everyday accessories for every journey.</p>
+    </a>
+
+    <a href="#contact" class="category">
+      <span class="number">02 / MAINTENANCE</span>
+      <h3>GARAGE & CARE</h3>
+      <p>Keep your machine looking its best.</p>
+    </a>
+
+    <a href="#contact" class="category">
+      <span class="number">03 / LIFESTYLE</span>
+      <h3>RIDER LIFESTYLE</h3>
+      <p>For the passion beyond the road.</p>
+    </a>
+
+  </div>
+</section>
+
+<section class="section feature" id="about">
+  <p class="eyebrow">MORE THAN A MOTORCYCLE BRAND</p>
+  <h2>MADE FOR THE <span>PASSION.</span></h2>
+  <p>
+    FireflyMoto is being built around a love of motorcycles,
+    individuality and the freedom of the open road.
+    We're creating a place for riders to discover
+    accessories and essentials for their own journey.
+  </p>
+</section>
+
+<section class="section" id="contact">
+  <div class="section-heading">
+    <p class="eyebrow">THE JOURNEY STARTS HERE</p>
+    <h2>WELCOME TO FIREFLYMOTO</h2>
+    <p>Our collection is coming soon. Stay tuned.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footer-top">
+    <div>
+      <a href="#home" class="logo">FIREFLY<span>MOTO</span></a>
+      <p>Built for the ride. Made for the passion.</p>
+    </div>
+
+    <div class="footer-links">
       <a href="#home">Home</a>
+      <a href="#categories">Categories</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
-    </nav>
-  </header>
+    </div>
+  </div>
 
-  <main>
-    <section class="hero" id="home">
-      <p>BUILT FOR THE RIDE</p>
-      <h1>FIREFLY<span>MOTO</span></h1>
-      <h2>Ride your way. Make every journey count.</h2>
-      <a href="#about" class="button">DISCOVER OUR BRAND</a>
-    </section>
-
-    <section class="section" id="about">
-      <h2>More Than Just A Ride.</h2>
-      <p>
-        Welcome to FireflyMoto.
-        We're building a brand for motorcycle enthusiasts,
-        bringing together riding essentials, accessories
-        and gear for life on two wheels.
-      </p>
-    </section>
-
-    <section class="section" id="contact">
-      <h2>Stay Connected</h2>
-      <p>Our journey is just getting started.</p>
-    </section>
-  </main>
-
-  <footer>
+  <div class="copyright">
     © 2026 FireflyMoto. All rights reserved.
-  </footer>
+  </div>
+</footer>
 
 </body>
 </html>
